@@ -208,7 +208,7 @@ Deploy no Render: back-end primeiro, depois front-end; atualizar FRONTEND_URL e 
 Extras (opcional).
 Status atual
 [x] Etapa 1: Reorganizar para full stack (o setup inicial com Streamlit já foi feito e commitado; falta migrar)
-[ ] Etapa 2: Dados
+[x] Etapa 2: Dados
 [ ] Etapa 3: API
 [ ] Etapa 4: Front-end base
 [ ] Etapa 5: Indicadores
