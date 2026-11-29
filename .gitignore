@@ -1,12 +1,18 @@
-# Ambiente virtual
+# Python
 venv/
-
-# Cache do Python
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Arquivos originais grandes da ANP (só o CSV reduzido vai para o GitHub)
-dados/brutos/
+# Node / front-end
+node_modules/
+dist/
+
+# Variáveis de ambiente (podem ter dados sensíveis)
+.env
+
+# Arquivos originais grandes da ANP (só o CSV limpo vai para o Git)
+backend/dados/brutos/
 
 # Configurações locais
 .vscode/
