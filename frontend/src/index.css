@@ -67,6 +67,75 @@ h3 {
   padding: var(--espaco);
 }
 
+.subtitulo {
+  margin: 0 0 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* ---------- Indicadores (cards do topo) ---------- */
+
+/* 4 colunas no computador, 2 no tablet, 1 no celular (ajusta sozinho) */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+
+.indicador p {
+  margin: 0;
+}
+
+.indicador-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* Valor sempre na cor do texto; a cor do combustível fica só no marcador */
+.indicador .indicador-valor {
+  margin-top: 4px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador-detalhe {
+  color: var(--cor-texto-secundario);
+  font-size: 0.85rem;
+}
+
+/* Card "Compensa abastecer com": borda à esquerda na cor do combustível */
+.indicador-destaque {
+  border-left-width: 4px;
+}
+
+.destaque-gasolina {
+  border-left-color: var(--cor-gasolina);
+}
+
+.destaque-etanol {
+  border-left-color: var(--cor-etanol);
+}
+
+/* Bolinha que identifica o combustível */
+.marcador {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.marcador-gasolina {
+  background: var(--cor-gasolina);
+}
+
+.marcador-etanol {
+  background: var(--cor-etanol);
+}
+
 /* Mensagens de carregando e erro */
 .aviso {
   color: var(--cor-texto-secundario);

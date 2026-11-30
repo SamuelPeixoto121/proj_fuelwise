@@ -271,7 +271,7 @@ Cada etapa termina com **teste + commit**.
 - [x] Etapa 2: Dados
 - [x] Etapa 3: API
 - [x] Etapa 4: Front-end base
-- [ ] Etapa 5: Indicadores
+- [x] Etapa 5: Indicadores
 - [ ] Etapa 6: Gráficos
 - [ ] Etapa 7: Filtros
 - [ ] Etapa 8: Calculadora

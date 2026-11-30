@@ -1,18 +1,15 @@
-import { useEffect, useState } from "react";
-import { buscarStatus } from "./servicos/api";
+import Indicadores from "./componentes/Indicadores";
+import { useRequisicao } from "./hooks/useRequisicao";
+import { buscarConfig } from "./servicos/api";
+
+// Filtros vazios = Brasil todo, período completo (a Etapa 7 deixa o usuário escolher).
+// Fica fora do componente para não ser recriado a cada renderização
+// (senão os componentes achariam que os filtros mudaram e buscariam tudo de novo).
+const FILTROS_INICIAIS = {};
 
 function App() {
-  const [status, setStatus] = useState(null);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(null);
-
-  // Teste da Etapa 4: busca /api/status ao abrir a página
-  useEffect(() => {
-    buscarStatus()
-      .then(setStatus)
-      .catch((e) => setErro(e.message))
-      .finally(() => setCarregando(false));
-  }, []);
+  // Busca o limite (0.7) uma vez ao abrir a página
+  const { dados: config, carregando, erro } = useRequisicao(buscarConfig);
 
   return (
     <main className="container">
@@ -21,13 +18,19 @@ function App() {
         <p>Etanol ou gasolina? Preços de combustíveis no Brasil com dados da ANP.</p>
       </header>
 
-      <section className="card">
-        {carregando && (
+      {carregando && (
+        <section className="card">
           <p className="aviso">Carregando dados, isso pode levar alguns segundos...</p>
-        )}
-        {erro && <p className="aviso aviso-erro">{erro}</p>}
-        {status && <p>Status da API: {status.mensagem}</p>}
-      </section>
+        </section>
+      )}
+
+      {erro && (
+        <section className="card">
+          <p className="aviso aviso-erro">{erro}</p>
+        </section>
+      )}
+
+      {config && <Indicadores filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />}
     </main>
   );
 }
