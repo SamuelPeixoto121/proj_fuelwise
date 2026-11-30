@@ -1,13 +1,23 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.config import FRONTEND_URL
 from app.rotas.combustiveis import roteador
 
 # Cria a aplicação (parecido com "const app = express()" no Node)
 app = FastAPI(
     title="FuelWise API",
     description="Etanol ou gasolina? Análise dos preços de combustíveis da ANP.",
+)
+
+# CORS: só o front-end pode chamar a API pelo navegador
+# (como app.use(cors({ origin: FRONTEND_URL })) no Express)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[FRONTEND_URL],
+    allow_methods=["GET"],
 )
 
 # Registra as rotas /api/... (como app.use(router) no Express)

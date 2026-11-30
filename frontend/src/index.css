@@ -1,0 +1,77 @@
+/* Variáveis de cor e fonte (padrão visual do projeto, testado para daltonismo) */
+:root {
+  --cor-fundo: #f9f9f9;        /* fundo da página */
+  --cor-superficie: #ffffff;   /* fundo dos cards e gráficos */
+  --cor-texto: #191919;
+  --cor-texto-secundario: #666666;
+  --cor-borda: rgba(11, 11, 11, 0.10);
+  --cor-gasolina: #f47230;
+  --cor-etanol: #257de0;
+  --cor-erro: #b3261e;
+  --fonte: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --raio: 10px;
+  --espaco: 16px;
+
+  /* Tema claro fixo */
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Área central da página, com respiro nas laterais no celular */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px var(--espaco);
+}
+
+.cabecalho {
+  margin-bottom: 24px;
+}
+
+.cabecalho h1 {
+  font-size: 1.75rem;
+}
+
+.cabecalho p {
+  margin: 4px 0 0;
+  color: var(--cor-texto-secundario);
+}
+
+/* Caixa branca usada por cards e gráficos */
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco);
+}
+
+/* Mensagens de carregando e erro */
+.aviso {
+  color: var(--cor-texto-secundario);
+}
+
+.aviso-erro {
+  color: var(--cor-erro);
+}

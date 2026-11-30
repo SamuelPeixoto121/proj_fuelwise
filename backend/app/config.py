@@ -7,7 +7,8 @@ from pathlib import Path
 LIMITE_ETANOL = 0.70
 
 # URL do front-end liberada no CORS (no Render, vem da variável de ambiente)
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+# (.rstrip("/") remove a barra final, que faria o CORS recusar a origem)
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
 
 # Caminhos (relativos a este arquivo, funcionam de qualquer pasta)
 PASTA_BACKEND = Path(__file__).resolve().parent.parent

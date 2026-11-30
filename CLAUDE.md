@@ -210,7 +210,7 @@ Status atual
 [x] Etapa 1: Reorganizar para full stack (o setup inicial com Streamlit já foi feito e commitado; falta migrar)
 [x] Etapa 2: Dados
 [x] Etapa 3: API
-[ ] Etapa 4: Front-end base
+[x] Etapa 4: Front-end base
 [ ] Etapa 5: Indicadores
 [ ] Etapa 6: Gráficos
 [ ] Etapa 7: Filtros
