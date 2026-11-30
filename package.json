@@ -3,8 +3,8 @@
   "private": true,
   "description": "Etanol ou gasolina? Análise dos preços de combustíveis da ANP (FastAPI + React)",
   "scripts": {
-    "start": "cd backend && venv\\Scripts\\python -m uvicorn app.main:app --reload",
-    "dev:back": "cd backend && venv\\Scripts\\python -m uvicorn app.main:app --reload",
+    "start": "cd backend && venv\\Scripts\\python main.py",
+    "dev:back": "cd backend && venv\\Scripts\\python main.py",
     "dev:front": "npm --prefix frontend run dev",
     "dev": "concurrently -n back,front \"npm run dev:back\" \"npm run dev:front\""
   },

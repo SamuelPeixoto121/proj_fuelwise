@@ -12,7 +12,10 @@ Projeto de portfólio do Samuel (estudante de Ciência da Computação, buscando
 - Uso **Windows + VS Code + PowerShell**. Sempre forneça os **comandos exatos de PowerShell**.
 - **No meu PC o comando `python` não funciona fora do ambiente virtual** (o Windows abre a Microsoft Store). Use **`py`** (Python 3.13) para criar o venv: `py -m venv venv`. Depois de ativar o venv (`.\venv\Scripts\Activate.ps1`), `python` e `pip` funcionam normalmente.
 - Lembre que o venv precisa ser **ativado em cada terminal novo** (o prompt deve começar com `(venv)`).
-- Para **iniciar o back-end** uso **`npm start`** na raiz (o `package.json` da raiz chama `backend\venv\Scripts\python -m uvicorn app.main:app --reload`, sem precisar ativar o venv). A partir da Etapa 4, uso `npm run dev` na raiz para iniciar back + front juntos.
+- Para **iniciar o back-end** existe `backend/main.py` (ponto de entrada com `if __name__ == "__main__": uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)`). Formas de rodar:
+  - dentro de `backend/`, com o venv ativado: **`python main.py`**
+  - na raiz, sem ativar nada: **`npm start`** (o `package.json` da raiz chama `cd backend && venv\\Scripts\\python main.py`)
+  - A partir da Etapa 4: `npm run dev` na raiz inicia back + front juntos.
 - Ao substituir um arquivo de código, forneça o **arquivo completo**.
 - **Não refaça o que já funciona.** Prefira alterações pontuais em vez de reconstruir arquivos inteiros.
 - Trabalhe **uma etapa por vez** (lista abaixo). Ao final de cada etapa: **testar → commit → esperar minha confirmação** antes de seguir.
@@ -109,6 +112,7 @@ Todas as rotas começam com `/api` e devolvem JSON. Números vão **sem formata�
 ```
 proj_fuelwise/
 ├── backend/
+│   ├── main.py                # ponto de entrada: "python main.py" liga o servidor (uvicorn)
 │   ├── app/
 │   │   ├── main.py            # cria o app FastAPI, CORS, inclui as rotas
 │   │   ├── config.py          # LIMITE_ETANOL, FRONTEND_URL, caminhos
@@ -246,7 +250,7 @@ Cada etapa termina com **teste + commit**.
 2. **Dados:** baixar os dados da ANP, explorar, escrever `scripts/preparar_dados.py` e gerar `dados/precos_limpos.csv`.
 3. **API:** `config.py`, `servicos/` e `rotas/`, uma rota por vez, testando cada uma no `/docs`. Testes com Pytest para a regra dos 70% e para a calculadora (`pytest` dentro de `backend/`).
 4. **Front-end base:** criar o projeto com Vite (React + JavaScript) em `frontend/`, instalar Recharts, criar `index.css`, `estilo/cores.js`, `utils/formatar.js`, `servicos/api.js` e configurar CORS no back-end. No `package.json` da **raiz** (que já existe com o script `start`), instalar `concurrently` como dependência de desenvolvimento e adicionar os scripts, **mantendo o `start`**:
-   - `"dev:back": "cd backend && venv\\Scripts\\python -m uvicorn app.main:app --reload"`
+   - `"dev:back": "cd backend && venv\\Scripts\\python main.py"`
    - `"dev:front": "npm --prefix frontend run dev"`
    - `"dev": "concurrently -n back,front \"npm run dev:back\" \"npm run dev:front\""`
 
