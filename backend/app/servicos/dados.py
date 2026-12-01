@@ -48,3 +48,14 @@ def filtrar(estado=None, inicio=None, fim=None):
     if fim:
         df = df[df["data"] <= pd.Timestamp(fim)]
     return df
+
+
+def para_csv(df):
+    """Converte os dados em um CSV que abre direto no Excel em português.
+
+    Usa ";" como separador, vírgula nos decimais, datas dd/mm/aaaa e UTF-8 com
+    BOM (sem o BOM, o Excel mostra os acentos errados).
+    """
+    tabela = df.rename(columns={"produto": "combustivel", "quantidade": "coletas"})
+    texto = tabela.to_csv(index=False, sep=";", decimal=",", date_format="%d/%m/%Y")
+    return texto.encode("utf-8-sig")

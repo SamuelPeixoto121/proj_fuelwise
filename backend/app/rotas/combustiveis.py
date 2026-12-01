@@ -7,7 +7,7 @@ Toda a lógica fica em app/servicos/.
 from datetime import date
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Response
 
 from app.config import LIMITE_ETANOL
 from app.servicos import calculos, dados
@@ -83,6 +83,25 @@ def comparar(
     sigla = estado.upper()
     nome = next(e["nome"] for e in dados.listar_estados() if e["sigla"] == sigla)
     return {"estado": sigla, "nome": nome, **calculos.comparar_com_brasil(df_estado, df_brasil)}
+
+
+@roteador.get("/baixar", summary="Baixar os dados filtrados (CSV)")
+def baixar(
+    estado: str | None = Query(None, description=DESC_ESTADO),
+    inicio: date | None = Query(None, description=DESC_INICIO),
+    fim: date | None = Query(None, description=DESC_FIM),
+):
+    df = obter_dados_filtrados(estado, inicio, fim)
+    # Nome do arquivo com o filtro usado: fuelwise_sp_2024-11-04_a_2026-10-30.csv
+    local = estado.lower() if estado else "brasil"
+    nome = f"fuelwise_{local}_{df['data'].min().date()}_a_{df['data'].max().date()}.csv"
+    # "attachment" faz o navegador baixar o arquivo em vez de abrir na tela
+    # (como res.attachment() + res.send() no Express)
+    return Response(
+        content=dados.para_csv(df),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{nome}"'},
+    )
 
 
 @roteador.get("/calcular", summary="Calculadora: etanol ou gasolina?")

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { urlBaixarCsv } from "../servicos/api";
 import { formatarData } from "../utils/formatar";
 
 const FILTROS_VAZIOS = { estado: "", inicio: "", fim: "" };
@@ -89,6 +90,11 @@ function Filtros({ filtros, aoMudar, estados, periodo }) {
       <button type="button" className="botao-secundario" onClick={limpar} disabled={!temFiltro}>
         Limpar filtros
       </button>
+
+      {/* Link (não botão): o navegador baixa o arquivo que a API devolve */}
+      <a className="botao-secundario" href={urlBaixarCsv(filtros)} download>
+        Baixar dados (CSV)
+      </a>
 
       {/* Avisos de datas inválidas (aparecem embaixo dos campos) */}
       {foraDoPeriodo && (

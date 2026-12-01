@@ -4,16 +4,20 @@
 // vazio: o próprio FastAPI serve o site, então a API está no mesmo endereço.
 const API_URL = import.meta.env.VITE_API_URL ?? "";
 
-// Faz um GET em /api/<caminho> e devolve o JSON (ou lança um erro com mensagem amigável)
-async function requisitar(caminho, parametros = {}) {
-  // Monta a query string ignorando filtros vazios: { estado: "SP", inicio: "" } → "?estado=SP"
+// Monta a URL /api/<caminho> ignorando filtros vazios: { estado: "SP", inicio: "" } → "?estado=SP"
+function montarUrl(caminho, parametros = {}) {
   const query = new URLSearchParams();
   for (const [chave, valor] of Object.entries(parametros)) {
     if (valor !== undefined && valor !== null && valor !== "") {
       query.append(chave, valor);
     }
   }
-  const url = `${API_URL}/api/${caminho}${query.size ? `?${query}` : ""}`;
+  return `${API_URL}/api/${caminho}${query.size ? `?${query}` : ""}`;
+}
+
+// Faz um GET em /api/<caminho> e devolve o JSON (ou lança um erro com mensagem amigável)
+async function requisitar(caminho, parametros = {}) {
+  const url = montarUrl(caminho, parametros);
 
   let resposta;
   try {
@@ -65,4 +69,11 @@ export function calcular(etanol, gasolina) {
 // filtros: { estado, inicio, fim } (sem estado, a API compara SP)
 export function buscarComparacao(filtros) {
   return requisitar("comparar", filtros);
+}
+
+// Endereço do arquivo CSV com os dados filtrados. Não usa fetch: o link leva o
+// navegador direto para a API, que manda o arquivo para download.
+// filtros: { estado, inicio, fim }
+export function urlBaixarCsv(filtros) {
+  return montarUrl("baixar", filtros);
 }

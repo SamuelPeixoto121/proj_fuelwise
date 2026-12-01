@@ -33,6 +33,7 @@ Exemplo: etanol a R$ 4,29 e gasolina a R$ 6,19 → relação de 69,3% → **etan
 - **Estado × Brasil:** São Paulo (ou o estado escolhido no filtro) comparado com a média nacional: preços, relação e diferenças.
 - **Mapa do Brasil:** cada estado colorido por uma escala divergente, cinza no limite de 70%, azul onde o etanol compensa e vermelho onde a gasolina compensa.
 - **Filtros:** estado e período, atualizando indicadores e gráficos.
+- **Baixar dados (CSV):** os dados do filtro atual em um arquivo que abre direto no Excel (separador `;`, vírgula nos decimais e acentos corretos).
 - **Calculadora:** digite os preços do seu posto e veja qual compensa.
 - **"Ver dados":** cada gráfico tem uma tabela com os valores mostrados.
 - **Acessível e responsivo:** cores testadas para daltonismo (azul e laranja), legendas com texto e layout que funciona no celular.
@@ -99,6 +100,7 @@ Todas as rotas começam com `/api` e devolvem JSON. A documentação interativa 
 | `GET /api/estados` | Relação etanol/gasolina de cada estado | `inicio`, `fim` |
 | `GET /api/historico` | Preço médio por semana ou mês | `estado`, `inicio`, `fim`, `periodo` (`semana` ou `mes`) |
 | `GET /api/comparar` | Um estado comparado com a média do Brasil (diferenças já calculadas) | `estado` (padrão `SP`), `inicio`, `fim` |
+| `GET /api/baixar` | Arquivo CSV com os dados filtrados (download) | `estado`, `inicio`, `fim` |
 | `GET /api/calcular` | Qual compensa, a partir de dois preços | `etanol`, `gasolina` (obrigatórios) |
 | `GET /api/estados/lista` | Siglas e nomes dos estados | — |
 | `GET /api/config` | Limite usado (0.7) e período disponível | — |
@@ -167,7 +169,7 @@ cd backend
 pytest -v
 ```
 
-Os testes cobrem a regra dos 70% (incluindo o caso exato de 70%), a média ponderada e a comparação de um estado com o Brasil.
+Os testes cobrem a regra dos 70% (incluindo o caso exato de 70%), a média ponderada, a comparação de um estado com o Brasil e o formato do CSV para download.
 
 ### Atualizar os dados (opcional)
 
