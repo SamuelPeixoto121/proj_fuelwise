@@ -234,4 +234,4 @@ proj_fuelwise/
 
 ---
 
-Feito por **Samuel Peixoto** · [GitHub](https://github.com/SamuelPeixoto121)
+Feito por **Samuel Peixoto** · [LinkedIn](https://www.linkedin.com/in/samuelpeixotomiranda/) · [GitHub](https://github.com/SamuelPeixoto121)
