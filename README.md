@@ -30,6 +30,7 @@ Exemplo: etanol a R$ 4,29 e gasolina a R$ 6,19 → relação de 69,3% → **etan
 - **Indicadores:** preço médio da gasolina e do etanol, relação (%) e qual combustível compensa.
 - **Evolução dos preços:** gráfico de linhas por semana ou por mês.
 - **Etanol compensa por estado:** gráfico de barras dos 27 estados, com a linha do limite de 70%.
+- **Mapa do Brasil:** cada estado colorido por uma escala divergente, cinza no limite de 70%, azul onde o etanol compensa e vermelho onde a gasolina compensa.
 - **Filtros:** estado e período, atualizando indicadores e gráficos.
 - **Calculadora:** digite os preços do seu posto e veja qual compensa.
 - **"Ver dados":** cada gráfico tem uma tabela com os valores mostrados.
@@ -74,6 +75,7 @@ flowchart LR
 - **Fonte:** [Série histórica de preços de combustíveis — ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis) (dados abertos do governo federal).
 - **Período:** 01/11/2024 a 30/10/2026 (últimos 24 meses disponíveis).
 - **Combustíveis:** gasolina comum e etanol hidratado, nos 27 estados.
+- **Mapa:** contorno dos estados da [malha territorial do IBGE](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3) (qualidade mínima, ~100 KB), desenhado com `d3-geo`.
 
 **Tratamento feito com Pandas** (`backend/scripts/preparar_dados.py`):
 
@@ -213,7 +215,7 @@ curl.exe -L -A "Mozilla/5.0" -o dados\brutos\2026-10.csv "$base/dsan/2026/10-gas
 | FastAPI | Vite | Render (deploy) |
 | Uvicorn | Recharts | concurrently |
 | Pandas | CSS puro com variáveis | oxlint |
-| Pytest | | |
+| Pytest | d3-geo (mapa) | |
 
 ## Estrutura de pastas
 
@@ -232,7 +234,8 @@ proj_fuelwise/
 │   └── requirements.txt
 ├── frontend/
 │   └── src/
-│       ├── componentes/     # Indicadores, Filtros, gráficos, Calculadora
+│       ├── componentes/     # Indicadores, Filtros, gráficos, mapa, Calculadora
+│       ├── dados/           # contorno dos estados (GeoJSON do IBGE)
 │       ├── hooks/           # useRequisicao
 │       ├── servicos/        # api.js
 │       ├── estilo/          # cores dos gráficos

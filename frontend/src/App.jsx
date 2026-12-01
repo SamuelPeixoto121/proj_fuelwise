@@ -4,6 +4,7 @@ import Filtros from "./componentes/Filtros";
 import GraficoEstados from "./componentes/GraficoEstados";
 import GraficoHistorico from "./componentes/GraficoHistorico";
 import Indicadores from "./componentes/Indicadores";
+import MapaEstados from "./componentes/MapaEstados";
 import { useRequisicao } from "./hooks/useRequisicao";
 import { buscarConfig, buscarListaEstados } from "./servicos/api";
 
@@ -57,6 +58,11 @@ function App() {
           <Calculadora limite={config.limite_etanol} />
           <GraficoHistorico filtros={filtros} local={local} />
           <GraficoEstados
+            filtros={filtrosPeriodo}
+            estadoSelecionado={filtros.estado}
+            limite={config.limite_etanol}
+          />
+          <MapaEstados
             filtros={filtrosPeriodo}
             estadoSelecionado={filtros.estado}
             limite={config.limite_etanol}

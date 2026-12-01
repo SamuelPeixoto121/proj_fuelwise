@@ -443,3 +443,50 @@ th {
 .aviso-erro {
   color: var(--cor-erro);
 }
+
+/* Mapa do Brasil */
+.mapa-legenda {
+  max-width: 360px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.mapa-legenda-barra {
+  height: 10px;
+  border-radius: 4px;
+}
+
+.mapa-legenda-valores {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+/* A caixinha de detalhes é posicionada em relação a esta área */
+.mapa-area {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mapa-estado {
+  cursor: pointer;
+}
+
+.mapa-estado.ativo {
+  opacity: 0.8;
+}
+
+.mapa-dica {
+  position: absolute;
+  width: 160px;
+  pointer-events: none;
+  z-index: 1;
+}
