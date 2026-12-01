@@ -1,3 +1,4 @@
+import GraficoEstados from "./componentes/GraficoEstados";
 import Indicadores from "./componentes/Indicadores";
 import { useRequisicao } from "./hooks/useRequisicao";
 import { buscarConfig } from "./servicos/api";
@@ -30,7 +31,12 @@ function App() {
         </section>
       )}
 
-      {config && <Indicadores filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />}
+      {config && (
+        <div className="conteudo">
+          <Indicadores filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
+          <GraficoEstados filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
+        </div>
+      )}
     </main>
   );
 }

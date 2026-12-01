@@ -136,6 +136,121 @@ h3 {
   background: var(--cor-etanol);
 }
 
+/* Espaço entre as seções da página */
+.conteudo {
+  display: grid;
+  gap: 24px;
+}
+
+/* ---------- Gráficos ---------- */
+
+.grafico h2 {
+  font-size: 1.15rem;
+}
+
+.grafico .subtitulo {
+  margin-top: 4px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  color: var(--cor-texto-secundario);
+  font-size: 0.85rem;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Tracinho pontilhado que representa a linha do limite na legenda */
+.marcador-linha {
+  width: 16px;
+  border-top: 2px dashed var(--cor-texto-secundario);
+}
+
+/* Caixinha do tooltip (ao passar o mouse) */
+.dica {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dica p {
+  margin: 0;
+}
+
+.dica-titulo {
+  font-weight: 700;
+}
+
+.dica .dica-destaque {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ---------- Tabela "Ver dados" ---------- */
+
+.tabela-dados {
+  margin-top: 12px;
+}
+
+.botao-secundario {
+  padding: 6px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.botao-secundario:hover {
+  background: var(--cor-fundo);
+}
+
+.tabela-rolagem {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+/* Números alinhados à direita e com dígitos de mesma largura */
+.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Mensagens de carregando e erro */
 .aviso {
   color: var(--cor-texto-secundario);
