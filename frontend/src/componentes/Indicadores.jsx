@@ -4,12 +4,15 @@ import { formatarData, formatarPercentual, formatarReal } from "../utils/formata
 
 // Cards do topo: preços médios, relação etanol/gasolina e qual compensa.
 // props:
-//   filtros: { estado, inicio, fim } (usados a partir da Etapa 7)
+//   filtros: { estado, inicio, fim }
+//   local: "Brasil" ou o nome do estado escolhido
 //   limite: limite da regra (0.7), vindo de /api/config
-function Indicadores({ filtros, limite }) {
+function Indicadores({ filtros, local, limite }) {
   const { dados: resumo, carregando, erro } = useRequisicao(buscarResumo, filtros);
 
-  if (carregando) {
+  // Mensagem de carregando só na primeira vez; depois os dados antigos
+  // ficam esmaecidos enquanto os novos chegam (a tela não "pisca")
+  if (carregando && !resumo) {
     return (
       <section className="card">
         <p className="aviso">Carregando dados, isso pode levar alguns segundos...</p>
@@ -26,10 +29,9 @@ function Indicadores({ filtros, limite }) {
   }
 
   const combustivel = resumo.compensa; // "etanol" ou "gasolina"
-  const local = filtros.estado ? filtros.estado : "Brasil";
 
   return (
-    <section>
+    <section className={carregando ? "atualizando" : undefined} aria-busy={carregando}>
       <p className="subtitulo">
         {local} · {formatarData(resumo.inicio)} a {formatarData(resumo.fim)}
       </p>

@@ -273,7 +273,7 @@ Cada etapa termina com **teste + commit**.
 - [x] Etapa 4: Front-end base
 - [x] Etapa 5: Indicadores
 - [x] Etapa 6: Gráficos
-- [ ] Etapa 7: Filtros
+- [x] Etapa 7: Filtros
 - [ ] Etapa 8: Calculadora
 - [ ] Etapa 9: README
 - [ ] Etapa 10: Deploy no Render

@@ -58,11 +58,14 @@ function DicaEstado({ active, payload }) {
 }
 
 // Gráfico de barras horizontais: relação etanol/gasolina por estado.
-// props: filtros ({ inicio, fim }) e limite (0.7, vindo de /api/config)
-function GraficoEstados({ filtros, limite }) {
+// props:
+//   filtros: { inicio, fim }
+//   estadoSelecionado: sigla do estado escolhido no filtro ("" = nenhum)
+//   limite: 0.7, vindo de /api/config
+function GraficoEstados({ filtros, estadoSelecionado, limite }) {
   const { dados: estados, carregando, erro } = useRequisicao(buscarEstados, filtros);
 
-  if (carregando) {
+  if (carregando && !estados) {
     return (
       <section className="card">
         <p className="aviso">Carregando dados, isso pode levar alguns segundos...</p>
@@ -86,11 +89,12 @@ function GraficoEstados({ filtros, limite }) {
       : `Etanol compensa em ${quantidade} ${quantidade === 1 ? "estado" : "estados"}`;
 
   return (
-    <section className="card grafico">
+    <section className={`card grafico${carregando ? " atualizando" : ""}`} aria-busy={carregando}>
       <h2>{titulo}</h2>
       <p className="subtitulo">
         Preço do etanol em relação ao da gasolina. Até {formatarPercentual(limite)}, o
         etanol compensa.
+        {estadoSelecionado && ` Estado escolhido (${estadoSelecionado}) em destaque.`}
       </p>
 
       {/* Legenda própria: sempre visível, com texto (não só a cor) */}
@@ -136,11 +140,13 @@ function GraficoEstados({ filtros, limite }) {
           />
           <Tooltip content={<DicaEstado />} cursor={{ fill: "rgba(11, 11, 11, 0.05)" }} />
           <Bar dataKey="relacao" radius={[0, 4, 4, 0]} isAnimationActive={false}>
-            {/* Cada barra pinta conforme o combustível que compensa */}
+            {/* Cada barra pinta conforme o combustível que compensa.
+                Com um estado escolhido no filtro, as outras barras ficam mais claras. */}
             {estados.map((estado) => (
               <Cell
                 key={estado.estado}
                 fill={estado.etanol_compensa ? COR_ETANOL : COR_GASOLINA}
+                fillOpacity={estadoSelecionado && estado.estado !== estadoSelecionado ? 0.3 : 1}
               />
             ))}
           </Bar>

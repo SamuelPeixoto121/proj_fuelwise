@@ -1,17 +1,29 @@
+import { useMemo, useState } from "react";
+import Filtros from "./componentes/Filtros";
 import GraficoEstados from "./componentes/GraficoEstados";
 import GraficoHistorico from "./componentes/GraficoHistorico";
 import Indicadores from "./componentes/Indicadores";
 import { useRequisicao } from "./hooks/useRequisicao";
-import { buscarConfig } from "./servicos/api";
-
-// Filtros vazios = Brasil todo, período completo (a Etapa 7 deixa o usuário escolher).
-// Fica fora do componente para não ser recriado a cada renderização
-// (senão os componentes achariam que os filtros mudaram e buscariam tudo de novo).
-const FILTROS_INICIAIS = {};
+import { buscarConfig, buscarListaEstados } from "./servicos/api";
 
 function App() {
-  // Busca o limite (0.7) uma vez ao abrir a página
+  // Filtros escolhidos pelo usuário (vazios = Brasil todo, período completo)
+  const [filtros, setFiltros] = useState({ estado: "", inicio: "", fim: "" });
+
+  // Busca o limite (0.7) e a lista de estados uma vez ao abrir a página
   const { dados: config, carregando, erro } = useRequisicao(buscarConfig);
+  const { dados: listaEstados } = useRequisicao(buscarListaEstados);
+
+  // O gráfico por estado só usa o período. useMemo mantém o mesmo objeto
+  // quando só o estado muda, para esse gráfico não buscar os dados de novo.
+  const filtrosPeriodo = useMemo(
+    () => ({ inicio: filtros.inicio, fim: filtros.fim }),
+    [filtros.inicio, filtros.fim]
+  );
+
+  // Nome que aparece nos títulos: "Brasil" ou o nome do estado
+  const estadoEscolhido = listaEstados?.find((e) => e.sigla === filtros.estado);
+  const local = filtros.estado ? (estadoEscolhido?.nome ?? filtros.estado) : "Brasil";
 
   return (
     <main className="container">
@@ -34,9 +46,19 @@ function App() {
 
       {config && (
         <div className="conteudo">
-          <Indicadores filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
-          <GraficoHistorico filtros={FILTROS_INICIAIS} />
-          <GraficoEstados filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
+          <Filtros
+            filtros={filtros}
+            aoMudar={setFiltros}
+            estados={listaEstados ?? []}
+            periodo={config.periodo_disponivel}
+          />
+          <Indicadores filtros={filtros} local={local} limite={config.limite_etanol} />
+          <GraficoHistorico filtros={filtros} local={local} />
+          <GraficoEstados
+            filtros={filtrosPeriodo}
+            estadoSelecionado={filtros.estado}
+            limite={config.limite_etanol}
+          />
         </div>
       )}
     </main>

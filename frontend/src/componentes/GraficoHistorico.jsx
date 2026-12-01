@@ -64,8 +64,8 @@ function rotuloNoFim(nome, total) {
 }
 
 // Gráfico de linhas: evolução do preço médio de cada combustível.
-// props: filtros ({ estado, inicio, fim })
-function GraficoHistorico({ filtros }) {
+// props: filtros ({ estado, inicio, fim }) e local ("Brasil" ou o nome do estado)
+function GraficoHistorico({ filtros, local }) {
   const [periodo, setPeriodo] = useState("semana");
 
   // useMemo mantém o mesmo objeto enquanto filtros e período não mudam
@@ -83,7 +83,7 @@ function GraficoHistorico({ filtros }) {
     <section className="card grafico">
       <div className="grafico-cabecalho">
         <div>
-          <h2>Evolução dos preços</h2>
+          <h2>Evolução dos preços · {local}</h2>
           <p className="subtitulo">Preço médio do litro {periodo === "semana" ? "por semana" : "por mês"}.</p>
         </div>
 
@@ -102,11 +102,14 @@ function GraficoHistorico({ filtros }) {
         </div>
       </div>
 
-      {carregando && <p className="aviso">Carregando dados, isso pode levar alguns segundos...</p>}
-      {erro && <p className="aviso aviso-erro">{erro}</p>}
+      {/* Carregando só na primeira vez; depois os dados antigos ficam esmaecidos */}
+      {carregando && !historico && (
+        <p className="aviso">Carregando dados, isso pode levar alguns segundos...</p>
+      )}
+      {erro && !carregando && <p className="aviso aviso-erro">{erro}</p>}
 
-      {!carregando && !erro && (
-        <>
+      {historico && (
+        <div className={carregando ? "atualizando" : undefined} aria-busy={carregando}>
           {/* Legenda própria: sempre visível, com texto (não só a cor) */}
           <ul className="legenda">
             <li>
@@ -171,7 +174,7 @@ function GraficoHistorico({ filtros }) {
           </ResponsiveContainer>
 
           <TabelaDados colunas={colunas} linhas={historico} />
-        </>
+        </div>
       )}
     </section>
   );
