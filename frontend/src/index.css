@@ -490,3 +490,28 @@ th {
   pointer-events: none;
   z-index: 1;
 }
+
+/* Comparação de um estado com a média do Brasil */
+.comparacao h2 {
+  font-size: 1.15rem;
+}
+
+.comparacao .subtitulo {
+  margin: 4px 0 12px;
+}
+
+.comparacao th[scope="row"] {
+  color: var(--cor-texto);
+}
+
+.comparacao-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* No celular, o texto quebra linha em vez de estourar a largura */
+.comparacao th,
+.comparacao td {
+  white-space: normal;
+}

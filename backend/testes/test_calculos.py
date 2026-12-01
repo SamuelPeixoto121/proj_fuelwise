@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from app.config import LIMITE_ETANOL
-from app.servicos.calculos import calcular_relacao, medias_por_combustivel
+from app.servicos.calculos import calcular_relacao, comparar_com_brasil, medias_por_combustivel
 
 
 def test_limite_e_70_por_cento():
@@ -51,3 +51,22 @@ def test_media_ponderada_pela_quantidade_de_coletas():
     })
     medias = medias_por_combustivel(df)
     assert medias["gasolina"] == pytest.approx(6.1667, abs=0.0001)
+
+
+def test_comparar_estado_com_brasil():
+    # Estado: gasolina 6,00 e etanol 4,00 | Brasil: gasolina 6,50 e etanol 4,90
+    def tabela(gasolina, etanol):
+        return pd.DataFrame({
+            "data": pd.to_datetime(["2026-01-01", "2026-01-01"]),
+            "produto": ["gasolina", "etanol"],
+            "preco_medio": [gasolina, etanol],
+            "quantidade": [1, 1],
+        })
+
+    resultado = comparar_com_brasil(tabela(6.00, 4.00), tabela(6.50, 4.90))
+    assert resultado["diferenca"]["preco_gasolina"] == -0.50  # mais barata no estado
+    assert resultado["diferenca"]["preco_etanol"] == -0.90
+    # relação: 0.6667 no estado e 0.7538 no Brasil
+    assert resultado["diferenca"]["relacao"] == pytest.approx(-0.0871)
+    assert resultado["local"]["compensa"] == "etanol"
+    assert resultado["brasil"]["compensa"] == "gasolina"

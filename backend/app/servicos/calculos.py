@@ -92,3 +92,21 @@ def historico(df, periodo="semana"):
 def _valor_ou_none(valor):
     """Troca valor vazio (NaN) por None, que vira null no JSON."""
     return None if pd.isna(valor) else float(valor)
+
+
+def comparar_com_brasil(df_estado, df_brasil):
+    """Compara os preços de um estado com a média nacional.
+
+    As diferenças são "estado menos Brasil": negativo = mais barato no estado.
+    A diferença da relação vem em pontos (0.03 = 3 pontos percentuais).
+    """
+    estado, brasil = resumo(df_estado), resumo(df_brasil)
+    return {
+        "local": estado,
+        "brasil": brasil,
+        "diferenca": {
+            "preco_gasolina": round(estado["preco_gasolina"] - brasil["preco_gasolina"], 2),
+            "preco_etanol": round(estado["preco_etanol"] - brasil["preco_etanol"], 2),
+            "relacao": round(estado["relacao"] - brasil["relacao"], 4),
+        },
+    }

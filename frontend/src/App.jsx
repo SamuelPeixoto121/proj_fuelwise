@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Calculadora from "./componentes/Calculadora";
+import ComparacaoEstado from "./componentes/ComparacaoEstado";
 import Filtros from "./componentes/Filtros";
 import GraficoEstados from "./componentes/GraficoEstados";
 import GraficoHistorico from "./componentes/GraficoHistorico";
@@ -55,6 +56,7 @@ function App() {
             periodo={config.periodo_disponivel}
           />
           <Indicadores filtros={filtros} local={local} limite={config.limite_etanol} />
+          <ComparacaoEstado filtros={filtros} limite={config.limite_etanol} />
           <Calculadora limite={config.limite_etanol} />
           <GraficoHistorico filtros={filtros} local={local} />
           <GraficoEstados

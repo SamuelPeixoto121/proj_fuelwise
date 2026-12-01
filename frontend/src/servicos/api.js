@@ -61,3 +61,8 @@ export function buscarHistorico(filtros) {
 export function calcular(etanol, gasolina) {
   return requisitar("calcular", { etanol, gasolina });
 }
+
+// filtros: { estado, inicio, fim } (sem estado, a API compara SP)
+export function buscarComparacao(filtros) {
+  return requisitar("comparar", filtros);
+}

@@ -72,6 +72,19 @@ def historico(
     return calculos.historico(df, periodo)
 
 
+@roteador.get("/comparar", summary="Um estado comparado com a média do Brasil")
+def comparar(
+    estado: str = Query("SP", description="Sigla do estado (padrão: SP)."),
+    inicio: date | None = Query(None, description=DESC_INICIO),
+    fim: date | None = Query(None, description=DESC_FIM),
+):
+    df_estado = obter_dados_filtrados(estado, inicio, fim)
+    df_brasil = obter_dados_filtrados(None, inicio, fim)
+    sigla = estado.upper()
+    nome = next(e["nome"] for e in dados.listar_estados() if e["sigla"] == sigla)
+    return {"estado": sigla, "nome": nome, **calculos.comparar_com_brasil(df_estado, df_brasil)}
+
+
 @roteador.get("/calcular", summary="Calculadora: etanol ou gasolina?")
 def calcular(
     # gt=0 → o FastAPI recusa zero ou negativo com erro 422 automaticamente
