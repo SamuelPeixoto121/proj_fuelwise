@@ -152,6 +152,44 @@ h3 {
   margin-top: 4px;
 }
 
+/* Título à esquerda e botões à direita (um embaixo do outro no celular) */
+.grafico-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Botões "Por semana / Por mês" */
+.alternador {
+  display: inline-flex;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.alternador button {
+  padding: 6px 12px;
+  border: 0;
+  background: var(--cor-superficie);
+  color: var(--cor-texto-secundario);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.alternador button + button {
+  border-left: 1px solid var(--cor-borda);
+}
+
+.alternador button[aria-pressed="true"] {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
 .legenda {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +231,12 @@ h3 {
   font-weight: 700;
 }
 
+.dica .dica-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .dica .dica-destaque {
   display: flex;
   align-items: center;
@@ -221,9 +265,18 @@ h3 {
   background: var(--cor-fundo);
 }
 
+/* Rola para o lado no celular e para baixo em tabelas longas (ex.: 104 semanas) */
 .tabela-rolagem {
   margin-top: 8px;
-  overflow-x: auto;
+  max-height: 360px;
+  overflow: auto;
+}
+
+/* Cabeçalho fixo ao rolar a tabela */
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--cor-superficie);
 }
 
 table {

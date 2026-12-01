@@ -25,6 +25,22 @@ export function formatarPercentual(valor) {
   return formatoPercentual.format(valor);
 }
 
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+// "2024-11-01" → "nov/24" (curto, para o eixo dos gráficos)
+export function formatarMes(texto) {
+  if (!texto) return "—";
+  const [ano, mes] = texto.split("-");
+  return `${MESES[Number(mes) - 1]}/${ano.slice(2)}`;
+}
+
+// "2024-11-01" → "nov/2024"
+export function formatarMesAno(texto) {
+  if (!texto) return "—";
+  const [ano, mes] = texto.split("-");
+  return `${MESES[Number(mes) - 1]}/${ano}`;
+}
+
 // "2026-10-30" → "30/10/2026"
 // (separa o texto em vez de usar new Date(), que pode voltar um dia por causa do fuso horário)
 export function formatarData(texto) {

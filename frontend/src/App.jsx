@@ -1,4 +1,5 @@
 import GraficoEstados from "./componentes/GraficoEstados";
+import GraficoHistorico from "./componentes/GraficoHistorico";
 import Indicadores from "./componentes/Indicadores";
 import { useRequisicao } from "./hooks/useRequisicao";
 import { buscarConfig } from "./servicos/api";
@@ -34,6 +35,7 @@ function App() {
       {config && (
         <div className="conteudo">
           <Indicadores filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
+          <GraficoHistorico filtros={FILTROS_INICIAIS} />
           <GraficoEstados filtros={FILTROS_INICIAIS} limite={config.limite_etanol} />
         </div>
       )}
