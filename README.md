@@ -4,7 +4,9 @@ Aplicação web full stack que analisa os preços públicos de combustíveis no 
 
 > **Vale mais a pena abastecer com etanol ou gasolina?**
 
-🔗 **Site:** _em breve (publicação no Render em andamento)_
+🔗 **Site:** https://fuelwise-7jpy.onrender.com
+
+> Hospedado no plano gratuito do Render: se o site ficou um tempo sem acessos, o primeiro carregamento pode levar cerca de 1 minuto.
 
 ![Tela do FuelWise com São Paulo selecionado](docs/imagens/tela-completa.png)
 
@@ -43,12 +45,18 @@ Exemplo: etanol a R$ 4,29 e gasolina a R$ 6,19 → relação de 69,3% → **etan
 
 O projeto é dividido em **back-end** (API em Python) e **front-end** (React). Todo cálculo, incluindo a regra dos 70%, é feito no back-end; o front-end só exibe e formata os dados no padrão brasileiro.
 
+Em produção, tudo roda em **um único serviço**: o FastAPI responde as rotas `/api/...` e também entrega os arquivos do React (pasta `frontend/dist`) em `/`. Assim o site e a API ficam no mesmo endereço.
+
 ```mermaid
 flowchart LR
     A[(CSVs brutos da ANP<br/>~300 MB)] -->|scripts/preparar_dados.py<br/>Pandas| B[(precos_limpos.csv<br/>725 KB)]
-    B -->|lido uma vez,<br/>fica em memória| C[API FastAPI<br/>Render Web Service]
-    C -->|JSON| D[Front-end React<br/>Render Static Site]
-    D --> E((Usuário))
+    B -->|lido uma vez,<br/>fica em memória| C
+    subgraph R[Render: um único Web Service]
+        C[API FastAPI<br/>/api/...]
+        D[Build do React<br/>servido em /]
+    end
+    D -->|fetch /api/...| C
+    E((Usuário)) --> D
 ```
 
 | Camada | Pasta | Responsabilidade |
@@ -192,7 +200,8 @@ curl.exe -L -A "Mozilla/5.0" -o dados\brutos\2026-10.csv "$base/dsan/2026/10-gas
 - **Dados em memória:** o CSV é lido uma única vez (`@lru_cache`) e as requisições seguintes usam os dados já carregados.
 - **Erros padronizados:** toda resposta de erro tem o formato `{"detail": "mensagem"}` em português, inclusive os erros de validação automáticos do FastAPI.
 - **Hook `useRequisicao`:** um hook React próprio centraliza carregando, erro e dados de todas as chamadas, e ignora respostas antigas quando os filtros mudam rápido.
-- **CORS restrito:** a API só aceita chamadas do navegador vindas da URL do front-end (variável `FRONTEND_URL`).
+- **Um serviço só no deploy:** o FastAPI serve o build do React com `StaticFiles`, montado depois das rotas `/api` para que elas tenham prioridade. Um único serviço gratuito no Render, sem CORS em produção.
+- **CORS restrito em desenvolvimento:** quando o front roda no Vite (porta 5173), a API só aceita chamadas dessa origem (variável `FRONTEND_URL`).
 
 ---
 

@@ -39,7 +39,7 @@ Projeto de portfólio do Samuel (estudante de Ciência da Computação, buscando
 
 **Outros**
 - Git + GitHub (um único repositório com as duas pastas)
-- Deploy: **Render** (back-end como Web Service, front-end como Static Site)
+- Deploy: **Render**, um único Web Service (o FastAPI serve a API e o build do React)
 - **Sem banco de dados** na versão mínima: o back-end lê um CSV já limpo com Pandas e mantém os dados em memória.
 
 ---
@@ -273,7 +273,7 @@ Cada etapa termina com **teste + commit**.
 - [x] Etapa 7: Filtros
 - [x] Etapa 8: Calculadora
 - [x] Etapa 9: README
-- [ ] Etapa 10: Deploy no Render
+- [x] Etapa 10: Deploy no Render
 - [ ] Etapa 11: Extras
 
 > Ao concluir uma etapa, marque-a aqui com `[x]`.
