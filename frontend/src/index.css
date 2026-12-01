@@ -130,6 +130,80 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* ---------- Calculadora ---------- */
+
+.calculadora h2 {
+  font-size: 1.15rem;
+}
+
+.calculadora .subtitulo {
+  margin-top: 4px;
+}
+
+.calculadora-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
+.campo-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.botao-principal {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cor-texto);
+  color: var(--cor-superficie);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-principal:hover {
+  background: #333333;
+}
+
+.botao-principal:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Caixa do resultado: borda à esquerda na cor do combustível que compensa */
+.resultado {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--cor-borda);
+  border-left-width: 4px;
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+}
+
+.resultado p {
+  margin: 0;
+}
+
+.resultado-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.resultado .resultado-detalhe {
+  margin-top: 4px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.calculadora .aviso {
+  margin: 12px 0 0;
+}
+
 /* ---------- Indicadores (cards do topo) ---------- */
 
 /* 4 colunas no computador, 2 no tablet, 1 no celular (ajusta sozinho) */

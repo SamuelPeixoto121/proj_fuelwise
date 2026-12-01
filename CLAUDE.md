@@ -274,7 +274,7 @@ Cada etapa termina com **teste + commit**.
 - [x] Etapa 5: Indicadores
 - [x] Etapa 6: Gráficos
 - [x] Etapa 7: Filtros
-- [ ] Etapa 8: Calculadora
+- [x] Etapa 8: Calculadora
 - [ ] Etapa 9: README
 - [ ] Etapa 10: Deploy no Render
 - [ ] Etapa 11: Extras
