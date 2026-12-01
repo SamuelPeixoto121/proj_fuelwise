@@ -2,8 +2,9 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.config import FRONTEND_URL
+from app.config import FRONTEND_URL, PASTA_FRONTEND_DIST
 from app.rotas.combustiveis import roteador
 
 # Cria a aplicação (parecido com "const app = express()" no Node)
@@ -52,3 +53,10 @@ def traduzir_erro(erro):
 async def erro_de_validacao(request: Request, exc: RequestValidationError):
     mensagem = " ".join(traduzir_erro(e) for e in exc.errors())
     return JSONResponse(status_code=422, content={"detail": mensagem})
+
+
+# Site React: se o build existir, o FastAPI serve os arquivos em "/"
+# (como app.use(express.static("dist")) no Express). Fica por ÚLTIMO para
+# que /api/... e /docs sejam encontrados antes dos arquivos estáticos.
+if PASTA_FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=PASTA_FRONTEND_DIST, html=True), name="site")

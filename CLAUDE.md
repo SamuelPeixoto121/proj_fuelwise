@@ -221,19 +221,16 @@ E no `index.css`:
 
 ## Deploy no Render
 
-**Back-end — Web Service**
-- Root Directory: `backend`
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Variáveis de ambiente: `PYTHON_VERSION=3.13.2` e `FRONTEND_URL=<url do front no Render>`
+**Um serviço só — Web Service (Python)**: o FastAPI serve a API em `/api/...` e o build do React (`frontend/dist`) em `/`.
+- Root Directory: *(vazio, raiz do repositório)*
+- Build Command: `pip install -r backend/requirements.txt && npm --prefix frontend install && npm --prefix frontend run build`
+- Start Command: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Health Check Path: `/api/status`
+- Variáveis de ambiente: `PYTHON_VERSION=3.13.2` e `NODE_VERSION=22.12.0` (o Vite precisa de Node 20.19+)
+- **Não** definir `VITE_API_URL` em produção: vazia, o front chama a API no mesmo endereço (`/api/...`). `FRONTEND_URL` (CORS) só é usada em desenvolvimento, quando o front roda no Vite (porta 5173).
+- Como funciona: `backend/app/config.py` define `PASTA_FRONTEND_DIST`; `backend/app/main.py` monta `StaticFiles(..., html=True)` em `/` depois de todas as rotas, só se a pasta `dist` existir.
 
-**Front-end — Static Site**
-- Root Directory: `frontend`
-- Build Command: `npm install && npm run build`
-- Publish Directory: `dist`
-- Variável de ambiente: `VITE_API_URL=<url do back-end no Render>`
-
-No plano gratuito o back-end "dorme" depois de um tempo sem acessos; a primeira requisição pode demorar. O front-end deve tratar isso com a mensagem de carregamento.
+No plano gratuito o serviço "dorme" depois de um tempo sem acessos; a primeira requisição pode demorar. O front-end trata isso com a mensagem de carregamento.
 
 ---
 
@@ -260,7 +257,7 @@ Cada etapa termina com **teste + commit**.
 7. **Filtros:** estado e período, atualizando indicadores e gráficos.
 8. **Calculadora.**
 9. **README:** descrição, prints da tela, link do site, arquitetura (front + back), como rodar localmente (back e front), rotas da API, tecnologias.
-10. **Deploy no Render:** back-end primeiro, depois front-end; atualizar `FRONTEND_URL` e `VITE_API_URL` com as URLs reais e testar o site publicado.
+10. **Deploy no Render:** um único Web Service (FastAPI servindo a API e o build do React); testar o site publicado.
 11. **Extras** (opcional).
 
 ---

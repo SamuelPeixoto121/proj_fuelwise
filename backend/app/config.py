@@ -13,3 +13,7 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
 # Caminhos (relativos a este arquivo, funcionam de qualquer pasta)
 PASTA_BACKEND = Path(__file__).resolve().parent.parent
 ARQUIVO_DADOS = PASTA_BACKEND / "dados" / "precos_limpos.csv"
+
+# Build do React (gerado por "npm run build" em frontend/). Em produção, o
+# FastAPI serve esses arquivos e o site inteiro roda em um serviço só.
+PASTA_FRONTEND_DIST = PASTA_BACKEND.parent / "frontend" / "dist"

@@ -1,7 +1,8 @@
 // Todas as chamadas à API ficam aqui. Os componentes nunca usam fetch direto.
 
-// Em desenvolvimento vem do arquivo .env; no Render, da variável de ambiente
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+// Em desenvolvimento vem do arquivo .env (http://localhost:8000). Em produção fica
+// vazio: o próprio FastAPI serve o site, então a API está no mesmo endereço.
+const API_URL = import.meta.env.VITE_API_URL ?? "";
 
 // Faz um GET em /api/<caminho> e devolve o JSON (ou lança um erro com mensagem amigável)
 async function requisitar(caminho, parametros = {}) {
